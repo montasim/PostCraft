@@ -18,8 +18,27 @@ interface TrendingRunInsights {
   topicCount: number
   postsGenerated: number
   topSources: { title: string; source: string; score: number }[]
-  topPostPreview: { hook: string; topic: string } | null
+  topPostPreview: { content: string; topic: string; platform: string } | null
   runTime: Date
+}
+
+const HTML_ESCAPE_CHARACTERS: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#039;",
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(
+    /[&<>"']/g,
+    (character) => HTML_ESCAPE_CHARACTERS[character] ?? character
+  )
+}
+
+function formatPostForHtml(content: string): string {
+  return escapeHtml(content).replace(/\r?\n/g, "<br />")
 }
 
 async function getInsights(runId: string): Promise<TrendingRunInsights> {
@@ -40,8 +59,9 @@ async function getInsights(runId: string): Promise<TrendingRunInsights> {
     if (topVariant) {
       const gen = await GenerationModel.findById(topVariant.trendId).lean()
       topPostPreview = {
-        hook: topVariant.hook ?? "",
+        content: topVariant.fullPost,
         topic: gen?.topic ?? "",
+        platform: topVariant.platform,
       }
     }
   }
@@ -69,8 +89,8 @@ function buildEmailHtml(insights: TrendingRunInsights): string {
     .map(
       (s) =>
         `<tr>
-          <td class="email-source-table" style="padding:8px 12px;border-bottom:1px solid ${EMAIL_BRAND.LIGHT.border};font-size:13px;color:${EMAIL_BRAND.LIGHT.foreground};">${s.title}</td>
-          <td class="email-source-table" style="padding:8px 12px;border-bottom:1px solid ${EMAIL_BRAND.LIGHT.border};font-size:13px;color:${EMAIL_BRAND.LIGHT.mutedForeground};text-transform:capitalize;">${s.source}</td>
+          <td class="email-source-table" style="padding:8px 12px;border-bottom:1px solid ${EMAIL_BRAND.LIGHT.border};font-size:13px;color:${EMAIL_BRAND.LIGHT.foreground};">${escapeHtml(s.title)}</td>
+          <td class="email-source-table" style="padding:8px 12px;border-bottom:1px solid ${EMAIL_BRAND.LIGHT.border};font-size:13px;color:${EMAIL_BRAND.LIGHT.mutedForeground};text-transform:capitalize;">${escapeHtml(s.source)}</td>
           <td class="email-source-table" style="padding:8px 12px;border-bottom:1px solid ${EMAIL_BRAND.LIGHT.border};font-size:13px;font-weight:600;color:${EMAIL_BRAND.LIGHT.foreground};">${s.score}</td>
         </tr>`
     )
@@ -78,8 +98,8 @@ function buildEmailHtml(insights: TrendingRunInsights): string {
 
   const previewBlock = insights.topPostPreview
     ? `<div style="margin-top:20px;padding:16px;background:${EMAIL_BRAND.LIGHT.primaryLight};border-radius:8px;border-left:3px solid ${EMAIL_BRAND.LIGHT.primary};">
-        <p style="margin:0 0 4px;font-size:12px;color:${EMAIL_BRAND.LIGHT.mutedForeground};">Top post for "${insights.topPostPreview.topic}"</p>
-        <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.LIGHT.foreground};line-height:1.5;">${insights.topPostPreview.hook}</p>
+        <p style="margin:0 0 8px;font-size:12px;color:${EMAIL_BRAND.LIGHT.mutedForeground};text-transform:capitalize;">Top ${escapeHtml(insights.topPostPreview.platform)} post for "${escapeHtml(insights.topPostPreview.topic)}"</p>
+        <p style="margin:0;font-size:14px;color:${EMAIL_BRAND.LIGHT.foreground};line-height:1.6;">${formatPostForHtml(insights.topPostPreview.content)}</p>
       </div>`
     : ""
 
@@ -149,11 +169,14 @@ export async function sendTrendingCompletionEmail(
   if (!email) return
 
   const insights = await getInsights(runId)
+  const postPreview = insights.topPostPreview
+    ? `\n\nTop ${insights.topPostPreview.platform} post for "${insights.topPostPreview.topic}":\n\n${insights.topPostPreview.content}`
+    : ""
 
   await sendEmail({
     to: email,
     subject: EMAIL_SUBJECT.TRENDING_COMPLETE(insights.postsGenerated),
-    text: `Your trending run completed. ${insights.postsGenerated} posts generated from ${insights.topicCount} topics across ${insights.platforms.join(", ")}. View them at ${getEnv().APP_URL}/trending`,
+    text: `Your trending run completed. ${insights.postsGenerated} posts generated from ${insights.topicCount} topics across ${insights.platforms.join(", ")}.${postPreview}\n\nView them at ${getEnv().APP_URL}/trending`,
     html: buildEmailHtml(insights),
   })
 }
