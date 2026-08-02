@@ -1,6 +1,8 @@
+[![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
+
 # PostCraft — AI-Powered Social Media Manager
 
-[![Support me on SupportKori](https://img.shields.io/badge/Support%20me-SupportKori-FFDD00?style=flat-square)](https://www.supportkori.com/montasim)
+
 
 PostCraft is an AI-native social media management platform built to help creators and businesses generate, preview, and publish highly engaging posts for LinkedIn, Twitter, and Facebook. It uses Google's Gemini models to generate content while adhering to strict brand guardrails, and uses background job queues for seamless, non-blocking generation.
 
