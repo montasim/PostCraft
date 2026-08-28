@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
+import Script from "next/script"
 import { Toaster } from "sonner"
 
 import "./globals.css"
@@ -70,6 +71,14 @@ export default function RootLayout({
           </ThemeProvider>
         </ReduxProvider>
         <Toaster />
+        <Script
+          src="https://www.supportkori.com/widget.js"
+          data-id="montasim"
+          data-message="Support montasim"
+          data-color="#FFDD00"
+          data-position="right"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

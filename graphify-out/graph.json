@@ -1957,7 +1957,7 @@
       "label": "metadata",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "app_layout_metadata",
       "community": 38,
@@ -1967,7 +1967,7 @@
       "label": "geist",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L43",
+      "source_location": "L44",
       "_origin": "ast",
       "id": "app_layout_geist",
       "community": 38,
@@ -1977,7 +1977,7 @@
       "label": "fontMono",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "app_layout_fontmono",
       "community": 38,
@@ -1987,7 +1987,7 @@
       "label": "RootLayout()",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "_origin": "ast",
       "id": "app_layout_rootlayout",
       "community": 38,
@@ -51608,9 +51608,9 @@
       "source_file": "modules/trending/trending-email.ts",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "trending_trending_email",
-      "target": "trending_trending_email_html_escape_characters",
-      "confidence_score": 1.0
+      "target": "trending_trending_email_html_escape_characters"
     },
     {
       "relation": "contains",
@@ -54064,5 +54064,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3694a31b09d6df447c54d8c840991e27b23e0efb"
+  "built_at_commit": "551d097f5271b541b28a1fd87cbc9820be2c628a"
 }

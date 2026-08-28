@@ -1,7 +1,7 @@
-# Graph Report - PostCraft  (2026-07-17)
+# Graph Report - supportkori-postcraft  (2026-08-28)
 
 ## Corpus Check
-- 325 files · ~92,201 words
+- 325 files · ~92,137 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3694a31b`
+- Built from commit: `551d097f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
